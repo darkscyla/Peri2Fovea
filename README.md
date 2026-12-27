@@ -105,6 +105,8 @@ Pictures of 50 megapixels from the [count of geese, ducks and gulls](https://lil
 
 **S** finds more birds than the detector made for this count (by 1.1 points, 95% interval: 0.3 to 2.0) and gives about half as many false alarms, with a 47th of the computation and in an eighth of the time. **N** is at least as accurate as that detector, with a 194th of the computation. That detector has also learned from other pictures of the test year, ours have not. It is still better at telling the kinds of geese and ducks apart.
 
+**Known weakness:** in tight flocks of small birds in flight (12 of the survey's 9,267 pictures), S finds 23% of the birds with 779 GFLOPs per picture, the detector made for this count 80% with 33,280. In similarly tight flocks of geese and gulls, both find 97%.
+
 **Beside the networks published for this survey.** [May et al. 2025](https://doi.org/10.1016/j.ecoinf.2025.103387) have published four detectors and the names of their test pictures. On the 203 of these that are from the test year, with 16,775 birds, N and S both count more exactly than all four. N also needs the least computation, a sixth of that of POLO-n and a 194th of that of POLO-x:
 
 | | Parameters | GFLOPs per picture | Time per picture, laptop | Birds found | Answers that are right | Count off by, per picture |
