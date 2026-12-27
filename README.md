@@ -25,7 +25,7 @@
     <td align="center" width="25%"><b>124 per second</b><br>4K images on an RTX 5090, with the largest version</td>
     <td align="center" width="25%"><b>37 per second</b><br>4K images on a laptop's RTX 2060, with the smallest version</td>
     <td align="center" width="25%"><b>1/8 of the computation</b><br>of cutting every image into tiles, at sea and in streets, with at least the same accuracy</td>
-    <td align="center" width="25%"><b>1/194 of the computation</b><br>of the best network published for the goose count, with the smallest version, and closer to the true number</td>
+    <td align="center" width="25%"><b>1/187 of the computation</b><br>of the best network published for the goose count, with the smallest version, and closer to the true number</td>
   </tr>
 </table>
 
@@ -43,8 +43,8 @@ Peri2Fovea does what the eye does: one look at the whole image, then close looks
 
 <p align="center">
   <a href="#at-sea"><img src="assets/card_sea.svg" width="266" alt="At sea: 61.2 AP on SeaDronesSee with 452 GFLOPs per image"></a>
-  <a href="#birds-from-a-plane"><img src="assets/card_birds.svg" width="266" alt="Birds from a plane: 98.8% found at Izembek Lagoon with 702 GFLOPs per picture"></a>
-  <a href="#on-open-water"><img src="assets/card_water.svg" width="266" alt="On open water: 97.9% of the birds found with 241 GFLOPs per picture"></a>
+  <a href="#birds-from-a-plane"><img src="assets/card_birds.svg" width="266" alt="Birds from a plane: 99.0% found at Izembek Lagoon with 707 GFLOPs per picture"></a>
+  <a href="#on-open-water"><img src="assets/card_water.svg" width="266" alt="On open water: 97.9% of the birds found with 282 GFLOPs per picture"></a>
   <a href="#streets"><img src="assets/card_streets.svg" width="266" alt="Streets: 41.7 AP on SODA-D with 890 GFLOPs per image"></a>
   <a href="#another-network-inside"><img src="assets/card_network.svg" width="266" alt="Another network inside: 6.5 AP more for a YOLO26m than on tiles, with a sixth of the computation"></a>
   <a href="#how-it-was-measured"><img src="assets/card_method.svg" width="266" alt="How it was measured: one network, one pass"></a>
@@ -98,29 +98,29 @@ Pictures of 50 megapixels from the [count of geese, ducks and gulls](https://lil
 
 | | GFLOPs per picture | Time per picture, laptop | Birds found | Answers that are right | False alarms per picture | Kind of bird right |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Peri2Fovea-N** | **172** | **0.12 s** | 98.4% | 94.6% | 3.1 | 90.9% |
-| **Peri2Fovea-S** | 702 | 0.22 s | **98.8%** | **96.2%** | **2.2** | 93.7% |
-| S on regular tiles | 1,673 | 0.52 s | 98.8% | 95.5% | 2.5 | 93.5% |
+| **Peri2Fovea-N** | **176** | **0.12 s** | 98.8% | 95.6% | 2.5 | 93.7% |
+| **Peri2Fovea-S** | 707 | 0.22 s | **99.0%** | **95.9%** | **2.3** | 94.9% |
+| S on regular tiles | 1,673 | 0.52 s | **99.0%** | 95.0% | 2.8 | 94.8% |
 | [The detector made for this count](https://github.com/agentmorris/usgs-geese) | 33,280 | 1.9 s | 97.7% | 93.1% | 4.0 | **98.2%** |
 
-**S** finds more birds than the detector made for this count (by 1.1 points, 95% interval: 0.3 to 2.0) and gives about half as many false alarms, with a 47th of the computation and in an eighth of the time. **N** is at least as accurate as that detector, with a 194th of the computation. That detector has also learned from other pictures of the test year, ours have not. It is still better at telling the kinds of geese and ducks apart.
+**S** finds more birds than the detector made for this count (by 1.4 points, 95% interval: 0.6 to 2.2) and gives fewer false alarms, with a 47th of the computation and in an eighth of the time. **N** finds more than that detector, too (by 1.1 points, 0.3 to 2.0), with a 189th of the computation. That detector has also learned from other pictures of the test year, ours have not. It is still better at telling the kinds of geese and ducks apart.
 
-**Known weakness:** in tight flocks of small birds in flight (12 of the survey's 9,267 pictures), S finds 23% of the birds with 779 GFLOPs per picture, the detector made for this count 80% with 33,280. In similarly tight flocks of geese and gulls, both find 97%.
+**Known weakness:** tight flocks of small birds (12 of the survey's 9,267 pictures). There S finds 69% of the birds with 761 GFLOPs per picture, N 37% with 188, the detector made for this count 80% with 33,280. S and N learned from eight of these pictures, that detector from ten. In similarly tight flocks of geese and gulls, S finds 98%, that detector 97%.
 
-**Beside the networks published for this survey.** [May et al. 2025](https://doi.org/10.1016/j.ecoinf.2025.103387) have published four detectors and the names of their test pictures. On the 203 of these that are from the test year, with 16,775 birds, N and S both count more exactly than all four. N also needs the least computation, a sixth of that of POLO-n and a 194th of that of POLO-x:
+**Beside the networks published for this survey.** [May et al. 2025](https://doi.org/10.1016/j.ecoinf.2025.103387) have published four detectors and the names of their test pictures. On 202 of the 203 that are from the test year ([why not all](#how-it-was-measured)), with 16,774 birds, N and S both count more exactly than all four. N also needs the least computation, a sixth of that of POLO-n and a 187th of that of POLO-x:
 
 | | Parameters | GFLOPs per picture | Time per picture, laptop | Birds found | Answers that are right | Count off by, per picture |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Peri2Fovea&#8209;N** | 6.4M | **199** | **0.14 s** | 98.8% | 96.3% | 2.9 |
-| **Peri2Fovea&#8209;S** | 13.1M | 716 | 0.24 s | 98.9% | **97.3%** | **2.2** |
-| POLO-x | 68.1M | 38,598 | 2.1 s | 98.8% | 92.9% | 5.6 |
-| POLO-n | 3.0M | 1,203 | 0.17 s | **99.0%** | 91.5% | 7.0 |
-| YOLOv8n | 3.0M | 1,213 | 0.18 s | 96.9% | 91.5% | 7.1 |
-| YOLOv8x | 68.1M | 38,610 | 2.1 s | 98.5% | 90.3% | 7.7 |
+| **Peri2Fovea&#8209;N** | 6.4M | **206** | **0.14 s** | 99.0% | 96.9% | 2.2 |
+| **Peri2Fovea&#8209;S** | 13.1M | 719 | 0.23 s | **99.2%** | **97.4%** | **1.9** |
+| POLO-x | 68.1M | 38,598 | 2.1 s | 98.8% | 94.2% | 4.5 |
+| POLO-n | 3.0M | 1,203 | 0.17 s | 99.0% | 92.7% | 5.8 |
+| YOLOv8n | 3.0M | 1,213 | 0.18 s | 96.9% | 92.6% | 6.1 |
+| YOLOv8x | 68.1M | 38,610 | 2.1 s | 98.4% | 91.4% | 6.6 |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/geese_dark.png">
-  <img alt="Accuracy against computation on 203 goose pictures. Peri2Fovea reaches an F1 of 97.5 with 199 GFLOPs per picture (N) and of 98.1 with 716 (S), the same networks on regular tiles 97.5 with 466 and 97.8 with 1,673. The published networks reach 94 to 96: POLO-n and YOLOv8n with about 1,200 GFLOPs, POLO-x and YOLOv8x with about 38,600." src="assets/geese_light.png">
+  <img alt="Accuracy against computation on 202 goose pictures. Peri2Fovea reaches an F1 of 98.0 with 206 GFLOPs per picture (N) and of 98.3 with 719 (S), the same networks on regular tiles 97.7 with 466 and 98.0 with 1,673. The published networks reach 95 to 96: POLO-n and YOLOv8n with about 1,200 GFLOPs, POLO-x and YOLOv8x with about 38,600." src="assets/geese_light.png">
 </picture>
 
 <sub>F1 joins the birds found and the answers that are right in one number. The lines show 95% intervals.</sub>
@@ -133,21 +133,21 @@ A few pictures go a long way: after learning from only 401 of them, in about two
 
 ### On open water
 
-Can a detector that has learned from geese at a lagoon find other birds on the open sea? The U.S. Geological Survey has published [labelled pictures](https://doi.org/10.5066/P9CBZQV1) from survey planes, 80 megapixels each, with sea ducks, gulls and others. The goose detector went on learning with 38 of them, taken off Nantucket (Massachusetts), for 23 minutes on a laptop. The test is another place and another year: 9 pictures of Lake Michigan with 236 birds.
+Can a detector that has learned from geese at a lagoon find other birds on the open sea? The U.S. Geological Survey has published [labelled pictures](https://doi.org/10.5066/P9CBZQV1) from survey planes, 80 megapixels each, with sea ducks, gulls and others. The goose detector went on learning with 38 of them, taken off Nantucket (Massachusetts), for 20 minutes on a laptop. The test is another place and another year: 9 pictures of Lake Michigan with 236 birds.
 
 | | GFLOPs per picture | Birds found | Answers that are right | False alarms per picture |
 | :--- | ---: | ---: | ---: | ---: |
-| **Peri2Fovea-S** | **241** | **97.9%** | 96.2% | 1.0 |
-| The same before the 38 pictures | 180 | 96.6% | 94.2% | 1.6 |
+| **Peri2Fovea-S** | 282 | **97.9%** | 96.2% | 1.0 |
+| The same before the 38 pictures | **206** | 93.2% | **96.9%** | **0.8** |
 | [The detector published with the data](https://doi.org/10.1371/journal.pone.0288121) | 56,420 | 91.5% | **96.9%** | **0.8** |
 
-It is more accurate than the published one here: F1 97.1 against 94.1 (95% interval of the difference: 1.3 to 5.7), for a 234th of the computation. A good part of that comes from the size it needs: ours reads the pictures shrunk to 2 cm per pixel, a size common in surveys for wind farms, the published one reads them at full size.
+It is more accurate than the published one here: F1 97.1 against 94.1 (95% interval of the difference: 1.2 to 5.1), for a 200th of the computation. A good part of that comes from the size it needs: ours reads the pictures shrunk to 2 cm per pixel, a size common in surveys for wind farms, the published one reads them at full size.
 
-![Left, a picture of open water from a plane. Birds are only in its right third, and there lie seven white frames and 22 small orange ones. Right, six of the birds enlarged: ducks on the water, brown ones and black and white ones.](assets/open_water.webp)
+![Left, a picture of open water from a plane. Birds are only in its right third, and there lie six white frames and 22 small orange ones. Right, six of the birds enlarged: ducks on the water, brown ones and black and white ones.](assets/open_water.webp)
 
-<sub>Left: one of the nine test pictures, with the 7 close looks that it chose (white) and its 22 finds (orange): all birds that are there, and nothing wrong. In all nine together it misses 5 birds and gives 9 false alarms, mostly patches of spray. Right: six of the finds, enlarged.</sub>
+<sub>Left: one of the nine test pictures, with the 6 close looks that it chose (white) and its 22 finds (orange): all birds that are there, and nothing wrong. In all nine together it misses 5 birds and gives 9 false alarms, mostly patches of spray. Right: six of the finds, enlarged.</sub>
 
-The test is small. On 20 other pictures from the flights off Nantucket, with 3,585 birds, the two are level: F1 96.9 against 96.8 (difference: -1.2 to 1.3), with 1,702 instead of 56,420 GFLOPs.
+The test is small. On 20 other pictures from the flights off Nantucket, with 3,585 birds, the two are level: F1 97.0 against 96.8 (difference: -0.8 to 1.5), with 1,697 instead of 56,420 GFLOPs.
 
 ## Streets
 
@@ -194,7 +194,7 @@ COCO metric (AP over IoU 0.50 to 0.95) on the authors' 1,547 validation images, 
 
 **Speed:** TensorRT in half precision, one image of 3840 × 2160 after the other, from the pixels in the computer's memory to the final boxes. Reading or decoding the file comes on top.
 
-**Time per goose picture:** on a laptop with an RTX 2060, with the same software for all networks, so those of others run faster here than as their authors run them. Mean of ten pictures without and ten with birds, in the second table of the ten with birds. All draw about 80 watts there, so energy follows time: 9 joules per picture for N, 18 for S, 42 for S on regular tiles, 150 for the detector made for the count, 171 for POLO-x.
+**Time per goose picture:** on a laptop with an RTX 2060, with the same software for all networks, so those of others run faster here than as their authors run them. Mean of ten pictures without and ten with birds, in the second table of the ten with birds. All draw about 80 watts there, so energy follows time: 9 joules per picture for N, 17 for S, 42 for S on regular tiles, 150 for the detector made for the count, 171 for POLO-x.
 
 **GFLOPs** count everything that our networks do for an image, averaged over the test images. For the YOLO networks they follow from the published figures and the pixels read, for the Mask R-CNN from a network of the same build, tile by tile.
 
@@ -206,7 +206,7 @@ COCO metric (AP over IoU 0.50 to 0.95) on the authors' 1,547 validation images, 
 
 **Birds:** an answer is right if it lies within half a bird (18 pixels) of a labelled one that no better answer has taken. The settings and the score from which an answer counts were chosen on 60 other pictures. On open water it is right if its middle lies in a labelled box, the score was chosen on the 20 pictures off Nantucket for both detectors, and second answers for the same bird were removed by the same rule for both.
 
-**The networks published for the geese** ran as their authors run them. On all 748 of their test pictures they reach the published counting errors to within 0.04 birds per picture. An answer of theirs counts from the published score of 0.25. With the best score for each network in hindsight, POLO-x is off by 4.7 birds per picture, N by 2.2 and S by 2.1.
+**The networks published for the geese** ran as their authors run them. On all 748 of their test pictures they reach the published counting errors to within 0.04 birds per picture. An answer of theirs counts from the published score of 0.25. With the best score for each network in hindsight, POLO-x is off by 3.7 birds per picture, N by 1.8 and S by 1.6. One picture of the 203 from the test year counts for nobody (CAM31006 of 9 October 2019): it shows a flock of small birds in flight that has no labels, so every bird found there would be a false alarm, for N and S as for the four. With it POLO-x is off by 5.6, N by 2.9 and S by 3.2.
 
 </details>
 
